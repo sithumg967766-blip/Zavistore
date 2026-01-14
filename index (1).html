@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zavi Top-up Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root { --main: #0088cc; --gold: #f39c12; --dark: #1a1a1a; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; margin: 0; padding-bottom: 80px; }
+    .header { background: var(--dark); color: white; padding: 30px 20px; text-align: center; border-radius: 0 0 30px 30px; }
+    .header h1 { margin: 0; font-size: 22px; color: var(--gold); letter-spacing: 1px; }
+    
+    .tabs { display: flex; justify-content: center; gap: 8px; margin-top: -20px; padding: 0 10px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { background: white; padding: 10px 15px; border-radius: 20px; font-size: 12px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; border: 1px solid #eee; white-space: nowrap; }
+    .tab.active { background: var(--main); color: white; border-color: var(--main); }
+
+    .content-section { display: none; padding: 20px; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .content-section.active { display: grid; }
+    .cat-title { grid-column: span 2; font-size: 13px; font-weight: bold; color: #666; margin-top: 15px; border-left: 3px solid var(--gold); padding-left: 10px; display: flex; align-items: center; gap: 5px; }
+
+    .card { background: white; border-radius: 15px; padding: 12px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #f0f0f0; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
+    .card:active { transform: scale(0.95); }
+    .card img { width: 40px; height: 40px; object-fit: contain; margin: 0 auto 8px auto; }
+    .card .name { font-size: 12px; font-weight: bold; display: block; margin-bottom: 5px; color: #333; }
+    .card .price { color: var(--main); font-weight: 800; font-size: 14px; margin-bottom: 10px; display: block; }
+    
+    .order-btn { background: var(--dark); color: white; border: none; padding: 8px; border-radius: 10px; font-size: 11px; width: 100%; cursor: pointer; font-weight: bold; }
+
+    .fab { position: fixed; bottom: 20px; right: 20px; background: #24A1DE; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); text-decoration: none; z-index: 1000; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>ZAVI Top-up STORE</h1>
+    <p style="font-size: 11px; opacity: 0.8;">Premium Subscription & Game Top-up Services</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('mlbb', this)">MLBB</div>
+    <div class="tab" onclick="showTab('pubg', this)">PUBG UC</div>
+    <div class="tab" onclick="showTab('sub', this)">Subscription Apps</div>
+  </div>
+
+  <div id="mlbb" class="content-section active">
+    <div class="cat-title">💎 MLBB DIAMONDS</div>
+    <script>
+      const mlData = [
+        {n:'5 Diamonds', p:'400'}, {n:'11 Diamonds', p:'650'}, {n:'14 Diamonds', p:'1200'},
+        {n:'22 Diamonds', p:'1750'}, {n:'33 Diamonds', p:'2450'}, {n:'55 Diamonds', p:'3700'},
+        {n:'86 Diamonds', p:'4800'}, {n:'110 Diamonds', p:'7200'}, {n:'172 Diamonds', p:'9200'},
+        {n:'257 Diamonds', p:'1390'}, {n:'344 Diamonds', p:'19800'}, {n:'429 Diamonds', p:'23500'},
+        {n:'514 Diamonds', p:'28100'}, {n:'600 Diamonds', p:'33500'}, {n:'706 Diamonds', p:'39500'},
+        {n:'878 Diamonds', p:'47200'}, {n:'963 Diamonds', p:'51800'}, {n:'1028 Diamonds', p:'57800'},
+        {n:'1222 Diamonds', p:'68900'}, {n:'1412 Diamonds', p:'78900'}, {n:'2195 Diamonds', p:'118000'},
+        {n:'3688 Diamonds', p:'197000'}, {n:'5532 Diamonds', p:'291500'}, {n:'9288 Diamonds', p:'451000'},
+        {n:'9994 Diamonds', p:'52800'}, {n:'10700 Diamonds', p:'561150'}
+      ];
+      mlData.forEach(i => document.write(`<div class="card"><span class="name">💎 ${i.n}</span><span class="price">${i.p} Ks</span><button class="order-btn" onclick="copyAndOrder('MLBB ${i.n} ဝယ်ချင်လို့ပါ')">Order</button></div>`));
+    </script>
+    <div class="cat-title">🌟 DOUBLE DIAMOND</div>
+    <script>
+      const mlDouble = [{n:'50+5', p:'3200'}, {n:'150+15', p:'9200'}, {n:'250+25', p:'14000'}, {n:'500+65', p:'29500'}];
+      mlDouble.forEach(i => document.write(`<div class="card"><span class="name">🌟 ${i.n}</span><span class="price">${i.p} Ks</span><button class="order-btn" onclick="copyAndOrder('MLBB Double ${i.n} ဝယ်ချင်လို့ပါ')">Order</button></div>`));
+    </script>
+  </div>
+
+  <div id="pubg" class="content-section">
+    <div class="cat-title">🎮 PUBG UC LIST</div>
+    <script>
+      const ucData = [
+        {n:'60 UC', p:'3700'}, {n:'120 UC', p:'7800'}, {n:'180 UC', p:'11700'}, {n:'240 UC', p:'15200'},
+        {n:'325 UC', p:'18200'}, {n:'385 UC', p:'22100'}, {n:'660 UC', p:'37000'}, {n:'1320 UC', p:'74000'},
+        {n:'1800 UC', p:'96000'}, {n:'3850 UC', p:'192000'}, {n:'8100 UC', p:'395000'}
+      ];
+      ucData.forEach(i => document.write(`<div class="card"><span class="name">UC ${i.n}</span><span class="price">${i.p} Ks</span><button class="order-btn" onclick="copyAndOrder('PUBG ${i.n} ဝယ်ချင်လို့ပါ')">Order</button></div>`));
+    </script>
+    <div class="cat-title">🤩 PRIME & PASSES</div>
+    <script>
+      const pData = [
+        {n:'Prime 1M', p:'3700'}, {n:'Prime 3M', p:'11300'}, {n:'Prime Plus 1M', p:'37500'},
+        {n:'Elite Pass (L50)', p:'23500'}, {n:'Elite Pass (L100)', p:'45000'}, {n:'Firearm Mat', p:'12000'}
+      ];
+      pData.forEach(i => document.write(`<div class="card"><span class="name">${i.n}</span><span class="price">${i.p} Ks</span><button class="order-btn" onclick="copyAndOrder('PUBG ${i.n} ဝယ်ချင်လို့ပါ')">Order</button></div>`));
+    </script>
+  </div>
+
+  <div id="sub" class="content-section">
+    <div class="cat-title">✈️ TELEGRAM PREMIUM</div>
+    <script>
+      const tgData = [{n:'1 Month', p:'21000'}, {n:'3 Months', p:'52000'}, {n:'6 Months', p:'69000'}, {n:'1 Year', p:'125000'}];
+      tgData.forEach(i => document.write(`<div class="card"><img src="https://img.icons8.com/color/96/telegram-app.png"><span class="name">${i.n}</span><span class="price">${i.p} Ks</span><button class="order-btn" onclick="copyAndOrder('Telegram Premium ${i.n} ဝယ်ချင်လို့ပါ')">Order</button></div>`));
+    </script>
+    <div class="cat-title">📱 PREMIUM APPS</div>
+    <div class="card"><img src="https://img.icons8.com/color/96/capcut.png"><span class="name">Capcut Pro 1M</span><span class="price">10000 Ks</span><button class="order-btn" onclick="copyAndOrder('Capcut Pro ဝယ်ချင်လို့ပါ')">Order</button></div>
+    <div class="card"><img src="https://img.icons8.com/color/96/expressvpn.png"><span class="name">Express VPN 1M</span><span class="price">3000 Ks</span><button class="order-btn" onclick="copyAndOrder('Express VPN ဝယ်ချင်လို့ပါ')">Order</button></div>
+    <div class="card"><img src="https://img.icons8.com/color/96/spotify.png"><span class="name">Spotify 1M</span><span class="price">5500 Ks</span><button class="order-btn" onclick="copyAndOrder('Spotify 1M ဝယ်ချင်လို့ပါ')">Order Now</button></div>
+    <div class="cat-title"> TON coil and Telegram Star ⭐</div>
+    <div class="card"><span class="name">1 Ton</span><span class="price">7000 Ks</span><button class="order-btn" onclick="copyAndOrder('App 1 Ton ဝယ်ချင်လို့ပါ')">Order</button></div>
+    <div class="card"><span class="name">2 Ton</span><span class="price">14000 Ks</span><button class="order-btn" onclick="copyAndOrder('App 2 Ton ဝယ်ချင်လို့ပါ')">Order</button></div>
+    <div class="card"><span class="name">3 Ton</span><span class="price">20700 Ks</span><button class="order-btn" onclick="copyAndOrder('App 3 Ton ဝယ်ချင်လို့ပါ')">Order</button></div>
+<div class="card"><span class="name">50 stars</span><span class="price">3400 Ks</span><button class="order-btn" onclick="copyAndOrder('telegram star ဝယ်ချင်လို့ပါ')">Order</button></div>
+  </div>
+
+  <a href="https://t.me/rio9677" class="fab"><i class="fab fa-telegram-plane"></i></a>
+
+  <script>
+    function showTab(t, e) {
+      document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(tb => tb.classList.remove('active'));
+      document.getElementById(t).classList.add('active');
+      e.classList.add('active');
+    }
+    function copyAndOrder(txt) {
+      const el = document.createElement('textarea'); el.value = txt; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el);
+      alert("✅ '" + txt + "' ကို Copy ကူးပြီးပါပြီ။ Group ထဲတွင် Paste လုပ်ပေးပါ။");
+      window.location.href = "https://t.me/diauc01";
+    }
+  </script>
+</body>
+</html>
